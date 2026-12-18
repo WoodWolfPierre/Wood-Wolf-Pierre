@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wood Wolf Pierre — Portfolio</title>
+
+<style>
+:root {
+  --cream: #f3f0e8;
+  --beige: #e5dfd2;
+  --brown: #51483d;
+  --muted: #898174;
+  --white: #faf9f6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--brown);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  padding: 28px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--beige);
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--brown);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+nav a:hover {
+  opacity: 0.55;
+}
+
+.hero {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: clamp(42px, 8vw, 85px);
+  letter-spacing: 5px;
+  line-height: 1.15;
+}
+
+.hero .subtitle {
+  margin-top: 25px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.hero a {
+  margin-top: 45px;
+  padding: 13px 30px;
+  border: 1px solid var(--brown);
+  color: var(--brown);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+  transition: 0.3s;
+}
+
+.hero a:hover {
+  background: var(--brown);
+  color: var(--cream);
+}
+
+section {
+  padding: 85px 7%;
+  scroll-margin-top: 20px;
+}
+
+.section-heading {
+  margin-bottom: 45px;
+}
+
+.section-heading span {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  font-weight: normal;
+  margin-top: 8px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.wood-section {
+  background: var(--white);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.card {
+  border: none;
+  background: transparent;
+  color: var(--brown);
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  background: var(--beige);
+  transition: transform 0.5s;
+}
+
+.card:hover img {
+  transform: scale(1.015);
+}
+
+.card h3 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: normal;
+  margin-top: 15px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.art-section {
+  background: var(--beige);
+}
+
+.art-category {
+  margin-bottom: 65px;
+}
+
+.art-category h3 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: normal;
+  margin-bottom: 22px;
+}
+
+.art-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.art-grid .card img {
+  height: 350px;
+}
+
+.about {
+  text-align: center;
+  background: var(--white);
+}
+
+.about h2 {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: normal;
+  margin-bottom: 18px;
+}
+
+.about p {
+  max-width: 550px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+footer {
+  padding: 35px 7%;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+dialog {
+  width: min(700px, 90%);
+  max-height: 90vh;
+  margin: auto;
+  padding: 25px;
+  border: none;
+  background: var(--white);
+  color: var(--brown);
+}
+
+dialog::backdrop {
+  background: rgba(30, 25, 20, 0.7);
+}
+
+dialog img {
+  width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+  background: var(--beige);
+}
+
+dialog h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 28px;
+  margin-top: 18px;
+}
+
+dialog p {
+  color: var(--muted);
+  margin: 10px 0 20px;
+}
+
+.close {
+  background: var(--brown);
+  color: white;
+  border: none;
+  padding: 11px 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  nav {
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .art-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card img,
+  .art-grid .card img {
+    height: 280px;
+  }
+
+  section {
+    padding: 60px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">WOOD WOLF PIERRE</div>
+  <nav>
+    <a href="#accueil">ACCUEIL</a>
+    <a href="#ebenisterie">ÉBÉNISTERIE</a>
+    <a href="#artistique">ARTISTIQUE</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero" id="accueil">
+  <p>Artisanat · Création · Image</p>
+  <h1>WOOD WOLF<br>PIERRE</h1>
+  <div class="subtitle">ÉBÉNISTERIE & PROJETS ARTISTIQUES</div>
+  <a href="#ebenisterie">DÉCOUVRIR MON UNIVERS</a>
+</div>
+
+<section class="wood-section" id="ebenisterie">
+  <div class="section-heading">
+    <span>01 — SAVOIR-FAIRE</span>
+    <h2>Ébénisterie</h2>
+    <p>Mes réalisations, recherches et projets autour du bois.</p>
+  </div>
+
+  <div class="grid">
+
+    <button class="card"
+      data-title="Projet d'ébénisterie 01"
+      data-description="Présentation de ce projet : démarche, matériaux et réalisation."
+      data-image="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0" alt="Mobilier et intérieur">
+      <h3>Projet 01</h3>
+      <p>Ébénisterie · Réalisation</p>
+    </button>
+
+    <button class="card"
+      data-title="Projet d'ébénisterie 02"
+      data-description="Présentation de ce projet : démarche, matériaux et réalisation."
+      data-image="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c" alt="Aménagement intérieur">
+      <h3>Projet 02</h3>
+      <p>Ébénisterie · Mobilier</p>
+    </button>
+
+    <button class="card"
+      data-title="Projet d'ébénisterie 03"
+      data-description="Présentation de ce projet : démarche, matériaux et réalisation."
+      data-image="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85">
+      <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85" alt="Objet et décoration">
+      <h3>Projet 03</h3>
+      <p>Ébénisterie · Recherche</p>
+    </button>
+
+  </div>
+</section>
+
+<section class="art-section" id="artistique">
+  <div class="section-heading">
+    <span>02 — CRÉATION PERSONNELLE</span>
+    <h2>Projets artistiques</h2>
+    <p>Un espace dédié à mes recherches et créations personnelles.</p>
+  </div>
+
+  <div class="art-category">
+    <h3>Photographies</h3>
+    <div class="art-grid">
+
+      <button class="card"
+        data-title="Photographie 01"
+        data-description="Présentation de cette photographie."
+        data-image="https://images.unsplash.com/photo-1470770841072-f978cf4d019e">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e" alt="Photographie de paysage">
+        <h3>Photographie 01</h3>
+      </button>
+
+      <button class="card"
+        data-title="Photographie 02"
+        data-description="Présentation de cette photographie."
+        data-image="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8">
+        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8" alt="Photographie de nature">
+        <h3>Photographie 02</h3>
+      </button>
+
+    </div>
+  </div>
+
+  <div class="art-category">
+    <h3>Dessins</h3>
+    <div class="art-grid">
+
+      <button class="card"
+        data-title="Dessin 01"
+        data-description="Présentation de ce dessin."
+        data-image="https://images.unsplash.com/photo-1513364776144-60967b0f800f">
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f" alt="Dessin et création artistique">
+        <h3>Dessin 01</h3>
+      </button>
+
+      <button class="card"
+        data-title="Dessin 02"
+        data-description="Présentation de ce dessin."
+        data-image="https://images.unsplash.com/photo-1455390582262-044cdead277a">
+        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a" alt="Carnet de dessin">
+        <h3>Dessin 02</h3>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <h2>À propos</h2>
+  <p>
+    Bienvenue dans mon univers.
+    Ce portfolio rassemble mes projets d'ébénisterie
+    et mes recherches artistiques autour de la photographie
+    et du dessin.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  WOOD WOLF PIERRE · PORTFOLIO PERSONNEL
+</footer>
+
+<dialog id="project">
+  <img id="project-image" src="" alt="">
+  <h2 id="project-title"></h2>
+  <p id="project-description"></p>
+  <button class="close" id="close-project">Fermer</button>
+</dialog>
+
+<script>
+const modal = document.getElementById("project");
+
+document.querySelectorAll(".card").forEach(card => {
+  card.addEventListener("click", () => {
+    document.getElementById("project-image").src = card.dataset.image;
+    document.getElementById("project-title").textContent = card.dataset.title;
+    document.getElementById("project-description").textContent = card.dataset.description;
+    modal.showModal();
+  });
+});
+
+document.getElementById("close-project").addEventListener("click", () => {
+  modal.close();
+});
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) modal.close();
+});
+</script>
+
+</body>
+</html>
